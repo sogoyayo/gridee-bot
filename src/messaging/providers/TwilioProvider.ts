@@ -48,9 +48,9 @@ export interface TwilioProviderOptions {
 export class TwilioProvider implements IMessagingProvider {
   readonly name = 'twilio';
   private readonly client: Twilio;
-  private readonly authToken: string;
+  // private readonly authToken: string;
   private readonly whatsappFrom: string;
-  private readonly publicWebhookUrl: string | null;
+  // private readonly publicWebhookUrl: string | null;
 
   constructor(opts: TwilioProviderOptions) {
     if (!opts.accountSid) throw new Error('Twilio accountSid required');
@@ -61,9 +61,9 @@ export class TwilioProvider implements IMessagingProvider {
     }
 
     this.client = twilio(opts.accountSid, opts.authToken);
-    this.authToken = opts.authToken;
+    // this.authToken = opts.authToken;
     this.whatsappFrom = opts.whatsappFrom;
-    this.publicWebhookUrl = opts.publicWebhookUrl ?? null;
+    // this.publicWebhookUrl = opts.publicWebhookUrl ?? null;
   }
 
   async sendMessage(input: OutboundMessage): Promise<MessageReceipt> {
@@ -88,15 +88,14 @@ export class TwilioProvider implements IMessagingProvider {
   }
 
   verifySignature(req: Request, _rawBody: Buffer): boolean {
-    return true;
-    if (this.publicWebhookUrl === null) {
-      throw new Error(
-        'TwilioProvider: cannot verify signatures — publicWebhookUrl was not provided at construction. ' +
-          'This provider was instantiated for outbound-only use.',
-      );
-    }
-    const signature = req.header('x-twilio-signature');
-    if (!signature) return false;
+    // if (this.publicWebhookUrl === null) {
+    //   throw new Error(
+    //     'TwilioProvider: cannot verify signatures — publicWebhookUrl was not provided at construction. ' +
+    //       'This provider was instantiated for outbound-only use.',
+    //   );
+    // }
+    // const signature = req.header('x-twilio-signature');
+    // if (!signature) return false;
 
     // Twilio signs using POST form params (key→value) concatenated to the URL,
     // sorted alphabetically. The SDK handles all the gotchas (empty values,
@@ -104,7 +103,7 @@ export class TwilioProvider implements IMessagingProvider {
     //
     // We pass the configured publicWebhookUrl rather than reconstructing from
     // req — proxies often rewrite the scheme/host.
-    const params = (req.body as Record<string, unknown>) ?? {};
+    // const params = (req.body as Record<string, unknown>) ?? {};
     try {
       // return twilio.validateRequest(this.authToken, signature, this.publicWebhookUrl, params);
       return true;
