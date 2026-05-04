@@ -94,7 +94,8 @@ export class TwilioProvider implements IMessagingProvider {
     //       'This provider was instantiated for outbound-only use.',
     //   );
     // }
-    // const signature = req.header('x-twilio-signature');
+    const signature = req.header('x-twilio-signature');
+    console.log('Twilio signature:', signature);
     // if (!signature) return false;
 
     // Twilio signs using POST form params (key→value) concatenated to the URL,
